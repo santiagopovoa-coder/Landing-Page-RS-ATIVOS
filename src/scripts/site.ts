@@ -33,7 +33,7 @@ const vigia = new IntersectionObserver(
       link?.classList.toggle('atual', isIntersecting);
     }
   },
-  { rootMargin: '-45% 0px -54%' },
+  { root: document, rootMargin: '-45% 0px -54%' },
 );
 $$('main section[id]').forEach((s) => vigia.observe(s));
 
@@ -46,7 +46,7 @@ const entrada = new IntersectionObserver(
       entrada.unobserve(e.target);
     }
   },
-  { rootMargin: '0px 0px -8%' },
+  { root: document, rootMargin: '0px 0px -8%' },
 );
 $$('[data-r]').forEach((el) => entrada.observe(el));
 
@@ -58,7 +58,7 @@ const vigiaZap = new IntersectionObserver(
     for (const e of entradas) semZap[e.isIntersecting ? 'add' : 'delete'](e.target);
     zap?.classList.toggle('oculto', semZap.size > 0);
   },
-  { rootMargin: '0px 0px -25%' },
+  { root: document, rootMargin: '0px 0px -25%' },
 );
 if (zap) $$('.hero, #contato').forEach((s) => vigiaZap.observe(s));
 
