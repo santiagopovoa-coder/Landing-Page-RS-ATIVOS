@@ -1,0 +1,140 @@
+---
+import { Picture, getImage } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import ListaArtigos from '../components/ListaArtigos.astro';
+import Formulario from '../components/Formulario.astro';
+import home from '../data/home.json';
+import { artigosPublicados } from '../lib/insights';
+import { contato, linkWhatsApp, telefoneFormatado } from '../lib/contato';
+import { foto } from '../lib/fotos';
+import { tracadoDoMetodo } from '../lib/tracado';
+
+const { hero, sobre, solucoes, manifesto, decisoes, metodo, fundador, insights, contato: textoContato } = home;
+const artigos = (await artigosPublicados()).slice(0, 3);
+const fotoHero = foto('hero');
+const fotoTrabalho = foto('trabalho');
+const fotoFundador = foto('fundador');
+const amostra = fotoHero && (await getImage({ src: fotoHero, width: 240, format: 'jpg', quality: 70 }));
+const site = Astro.site!.href;
+const dados = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'ProfessionalService', '@id': `${site}#empresa`, name: 'RS ATIVOS', url: site, logo: `${site}logo-rs-ativos.svg`, image: `${site}og.png`, slogan: hero.slogan, description: hero.texto, areaServed: 'BR', address: { '@type': 'PostalAddress', addressLocality: 'Goiânia', addressRegion: 'GO', addressCountry: 'BR' }, founder: { '@id': `${site}#fundador` }, ...(contato.whatsapp && { telephone: `+${contato.whatsapp}` }), ...(contato.email && { email: contato.email }) },
+    { '@type': 'Person', '@id': `${site}#fundador`, name: fundador.nome, jobTitle: fundador.cargo, worksFor: { '@id': `${site}#empresa` } },
+    { '@type': 'WebSite', name: 'RS ATIVOS', url: site, inLanguage: 'pt-BR' },
+  ],
+};
+---
+<Base titulo="RS ATIVOS | Gestão empresarial e mentoria estratégica" descricao="Inteligência humana aplicada aos negócios. Gestão empresarial e mentoria estratégica para pequenas e médias empresas, com IA a serviço de quem decide." dados={dados}>
+  <section class:list={['hero', { 'sem-foto': !fotoHero }]}>
+    {fotoHero && (
+      <div class="retrato" id="retrato" data-amostra={amostra!.src}>
+        <Picture src={fotoHero} formats={['avif', 'webp']} widths={[480, 800, 1200]} sizes="(max-width: 860px) 100vw, 58vw" alt="Retrato em preto e branco de uma mulher de cabelos grisalhos, com olhar atento" loading="eager" fetchpriority="high" />
+        <canvas aria-hidden="true"></canvas>
+      </div>
+    )}
+    <div class="hero-texto">
+      <h1>{hero.titulo}</h1>
+      <p>{hero.texto}</p>
+      <div class="acoes"><a class="botao" href="#contato">Agendar conversa estratégica</a><a class="seta" href="#metodo">Ver como trabalhamos</a></div>
+    </div>
+    <p class="hero-slogan"><strong>{hero.slogan}</strong><span lang="en">Human Intelligence for Business</span></p>
+  </section>
+
+  <section class="claro secao" id="empresa" aria-labelledby="t-empresa">
+    <div class="dentro sobre">
+      <h2 id="t-empresa" data-r>{sobre.titulo}</h2>
+      <div class="sobre-texto" data-r>{sobre.paragrafos.map((p) => <p>{p}</p>)}</div>
+      {fotoTrabalho && <div class="sobre-foto" data-r><Picture src={fotoTrabalho} formats={['avif', 'webp']} widths={[600, 1000, 1600, 2200]} sizes="(max-width: 1320px) 100vw, 1320px" alt="Mãos desenham um plano a lápis sobre uma bancada de oficina, ao lado de um notebook" /></div>}
+      <dl class="pilares">{sobre.pilares.map((p) => <div data-r><dt>{p.titulo}</dt><dd>{p.texto}</dd></div>)}</dl>
+    </div>
+  </section>
+
+  <section class="claro secao solucoes" id="solucoes" aria-labelledby="t-solucoes">
+    <div class="dentro">
+      <h2 id="t-solucoes" data-r>{solucoes.titulo}</h2>
+      {solucoes.grupos.map((g) => (
+        <div class="grupo">
+          <div class="grupo-titulo"><h3>{g.titulo}</h3><p>{g.texto}</p></div>
+          <div>
+            {g.itens.map((i) => (
+              <details name="solucoes">
+                <summary><span class="situacao">“{i.situacao}”</span><span class="servico">{i.servico}</span><i aria-hidden="true"></i></summary>
+                <div class="detalhe"><p>{i.texto}</p><ul>{i.entregas.map((e) => <li>{e}</li>)}</ul></div>
+              </details>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="manifesto secao" id="manifesto" aria-labelledby="t-manifesto">
+    <div class="dentro">
+      <h2 id="t-manifesto">{manifesto.titulo}</h2>
+      {manifesto.frases.map((f) => <p data-frase>{f}</p>)}
+    </div>
+  </section>
+
+  <section class="secao" aria-labelledby="t-decisoes">
+    <div class="dentro">
+      <div class="abertura"><h2 id="t-decisoes" data-r>{decisoes.titulo}</h2><p data-r>{decisoes.texto}</p></div>
+      <div class="decisoes" id="decisoes">
+        <div class="abas" role="tablist" aria-label="Decisões">
+          {decisoes.itens.map((d, i) => <button type="button" role="tab" id={`aba-${i}`} aria-controls={`painel-${i}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{d.nome}</button>)}
+        </div>
+        {decisoes.itens.map((d, i) => (
+          <div class="painel" role="tabpanel" id={`painel-${i}`} aria-labelledby={`aba-${i}`} data-ativo={i === 0 ? '' : undefined}>
+            <div class="lado ia"><h3>A ferramenta</h3><ul>{d.ia.map((t) => <li>{t}</li>)}</ul></div>
+            <div class="lado gente"><h3>As pessoas</h3><ul>{d.gente.map((t) => <li>{t}</li>)}</ul></div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="secao metodo" id="metodo" aria-labelledby="t-metodo">
+    <div class="dentro">
+      <div class="abertura"><h2 id="t-metodo" data-r>{metodo.titulo}</h2><p data-r>{metodo.texto}</p></div>
+      <svg class="tracado" id="tracado" viewBox="0 0 1200 260" aria-hidden="true"><path class="fundo" d={tracadoDoMetodo()} /><path class="linha" pathLength="1" d={tracadoDoMetodo()} /></svg>
+      <ol class="etapas">{metodo.etapas.map((e) => <li data-r><h3>{e.titulo}</h3><p>{e.texto}</p><p class="resultado">{e.resultado}</p></li>)}</ol>
+    </div>
+  </section>
+
+  <section class="secao fundador" id="fundador" aria-labelledby="t-fundador">
+    <div class:list={['dentro fundador-grade', { 'sem-foto': !fotoFundador }]}>
+      {fotoFundador && <figure><Picture src={fotoFundador} formats={['avif', 'webp']} widths={[480, 940]} sizes="(max-width: 860px) 100vw, 45vw" alt={`${fundador.nome}, ${fundador.cargo}`} /></figure>}
+      <div>
+        <blockquote data-r><p>“{fundador.citacao}”</p></blockquote>
+        <h2 id="t-fundador">{fundador.nome}</h2>
+        <p class="cargo">{fundador.cargo}</p>
+        {fundador.paragrafos.map((p) => <p>{p}</p>)}
+      </div>
+    </div>
+    <div class="dentro trajetoria">
+      <h3>Experiência executiva</h3>
+      <ol>{fundador.trajetoria.map((t) => <li data-r><span>{t.periodo}</span><strong>{t.empresa}</strong><p>{t.papel}</p></li>)}</ol>
+      <p class="formacao"><strong>Formação</strong> {fundador.formacao}</p>
+    </div>
+  </section>
+
+  <section class="claro secao" id="insights" aria-labelledby="t-insights">
+    <div class="dentro">
+      <div class="abertura"><h2 id="t-insights" data-r>{insights.titulo}</h2><p data-r>{insights.texto}</p></div>
+      <ListaArtigos artigos={artigos} />
+      <a class="seta" href="/insights/">Ver todos os artigos</a>
+    </div>
+  </section>
+
+  <section class="secao contato" id="contato" aria-labelledby="t-contato">
+    <div class="dentro contato-grade">
+      <div>
+        <h2 id="t-contato">{textoContato.titulo}</h2>
+        <p>{textoContato.texto}</p>
+        {contato.whatsapp && <p><a class="seta" href={linkWhatsApp('Olá! Vim pelo site da RS ATIVOS e gostaria de conversar sobre a minha empresa.')} target="_blank" rel="noopener">WhatsApp {telefoneFormatado}</a></p>}
+        {contato.email && <p><a class="seta" href={`mailto:${contato.email}`}>{contato.email}</a></p>}
+      </div>
+      <Formulario />
+    </div>
+  </section>
+</Base>

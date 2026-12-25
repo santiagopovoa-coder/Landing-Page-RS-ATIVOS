@@ -1,0 +1,51 @@
+---
+import '@fontsource-variable/space-grotesk/wght.css';
+import '@fontsource-variable/inter/wght.css';
+import '../styles/global.css';
+import fonteTitulo from '@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url';
+import Topo from '../components/Topo.astro';
+import Rodape from '../components/Rodape.astro';
+
+interface Props {
+  titulo: string;
+  descricao: string;
+  tipo?: 'website' | 'article';
+  dados?: object;
+  indexar?: boolean;
+}
+const { titulo, descricao, tipo = 'website', dados, indexar = true } = Astro.props;
+const url = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    <meta name="description" content={descricao} />
+    <link rel="canonical" href={url} />
+    {!indexar && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#080A0C" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title="RS Insights" href="/rss.xml" />
+    <link rel="preload" href={fonteTitulo} as="font" type="font/woff2" crossorigin />
+    <meta property="og:type" content={tipo} />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="RS ATIVOS" />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descricao} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={new URL('/og.png', Astro.site)} />
+    <meta property="og:image:alt" content="RS ATIVOS. O futuro dos negócios continua sendo humano." />
+    <meta name="twitter:card" content="summary_large_image" />
+    {dados && <script is:inline type="application/ld+json" set:html={JSON.stringify(dados).replace(/</g, '\\u003c')} />}
+    <script is:inline>document.documentElement.classList.add('js')</script>
+  </head>
+  <body>
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+    <Topo />
+    <main id="conteudo" tabindex="-1"><slot /></main>
+    <Rodape />
+    <script>import '../scripts/site';</script>
+  </body>
+</html>

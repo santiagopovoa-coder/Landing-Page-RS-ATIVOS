@@ -1,0 +1,100 @@
+{
+  "hero": {
+    "titulo": "O futuro dos negócios continua sendo humano.",
+    "texto": "Gestão empresarial e mentoria estratégica para pequenas e médias empresas. Usamos Inteligência Artificial para ampliar a capacidade de quem decide.",
+    "slogan": "Inteligência que transforma negócios."
+  },
+  "sobre": {
+    "titulo": "Uma empresa cresce até onde as pessoas que a conduzem conseguem enxergar.",
+    "paragrafos": [
+      "A RS ATIVOS é especialista em inteligência humana voltada para negócios. Trabalhamos com donos e líderes de pequenas e médias empresas, dentro da operação, desde a hora de decidir até a decisão virar rotina.",
+      "A Inteligência Artificial entra como ferramenta: lê dados mais rápido, compara cenários e devolve tempo a quem lidera. Ela é meio. O fim é uma empresa que funciona bem porque as pessoas dela pensam melhor."
+    ],
+    "pilares": [
+      { "titulo": "Negócios", "texto": "Margem, caixa, vendas e processo. Começamos pelo que mantém a empresa de pé." },
+      { "titulo": "Pessoas", "texto": "Quem lidera, quem executa e como conversam. É onde a maioria dos planos trava." },
+      { "titulo": "Tecnologia", "texto": "A que resolve o problema em cima da mesa, no tamanho que a empresa consegue usar." }
+    ]
+  },
+  "solucoes": {
+    "titulo": "Você talvez reconheça alguma destas situações.",
+    "grupos": [
+      {
+        "titulo": "Gestão empresarial",
+        "texto": "Entramos na operação para organizar, corrigir e fazer andar.",
+        "itens": [
+          { "situacao": "A empresa depende de mim para tudo.", "servico": "Gestão e governança", "texto": "Criamos os indicadores, as reuniões e os combinados que permitem à empresa andar sem que toda decisão passe pelo dono.", "entregas": ["Indicadores de desempenho", "Rotinas e rituais de gestão", "Papéis e responsabilidades", "Apoio à tomada de decisão"] },
+          { "situacao": "O time vende, mas sem método e sem previsão.", "servico": "Estruturação comercial", "texto": "Organizamos a área de vendas da rota à reunião de resultado, com metas que fazem sentido e gente treinada para alcançá-las.", "entregas": ["Metas e indicadores de vendas", "Roteirização e rotina de campo", "Funil de vendas e CRM", "Treinamento e acompanhamento da equipe"] },
+          { "situacao": "O resultado caiu e ninguém sabe explicar por quê.", "servico": "Reestruturação", "texto": "Separamos sintoma de causa, definimos o que fazer primeiro e acompanhamos a execução até a empresa retomar o controle.", "entregas": ["Diagnóstico da operação", "Revisão de margem, preço e custo", "Prioridades de curto prazo", "Acompanhamento da execução"] },
+          { "situacao": "Temos demanda, mas falta estrutura para crescer.", "servico": "Crescimento e expansão", "texto": "Avaliamos novos mercados, canais e produtos e preparamos a operação antes de acelerar.", "entregas": ["Pesquisa de potencial de mercado", "Novos canais e regiões", "Planejamento da expansão", "Contratação e formação do time"] },
+          { "situacao": "Penso em vender a empresa ou receber um sócio.", "servico": "Preparação para fusões e aquisições", "texto": "Organizamos números, processos e informações para que a empresa chegue à negociação sabendo o que tem nas mãos.", "entregas": ["Revisão gerencial e contábil", "Organização das informações", "Preparação para venda ou captação", "Apoio na aquisição de outras empresas"] }
+        ]
+      },
+      {
+        "titulo": "Mentoria estratégica",
+        "texto": "Trabalhamos com quem decide, em conversas frequentes e sobre problemas reais.",
+        "itens": [
+          { "situacao": "Decido sozinho e não tenho com quem pensar.", "servico": "Mentoria para donos e sócios", "texto": "Encontros individuais para examinar decisões difíceis com alguém que já esteve na cadeira executiva.", "entregas": ["Encontros individuais", "Decisões e dilemas do momento", "Plano de ação entre encontros", "Preparação para sucessão"] },
+          { "situacao": "Promovi meu melhor vendedor e perdi os dois: vendedor e gerente.", "servico": "Desenvolvimento de lideranças", "texto": "Formamos os líderes que ficam entre o dono e a operação, com prática, feedback e acompanhamento em campo.", "entregas": ["Leitura de perfil de liderança", "Rotinas do líder", "Conversas de feedback", "Acompanhamento em campo"] },
+          { "situacao": "Todo mundo fala de IA. Quero saber o que serve para mim.", "servico": "Decisão com apoio de IA", "texto": "Identificamos onde a Inteligência Artificial economiza tempo ou melhora uma análise, e onde ela não deve decidir por ninguém.", "entregas": ["Mapa de usos no seu negócio", "Análises e cenários assistidos", "Limites e critérios de uso", "Preparação da equipe"] }
+        ]
+      }
+    ]
+  },
+  "manifesto": {
+    "titulo": "Manifesto da Inteligência Humana",
+    "frases": [
+      "Nenhum sistema acorda às três da manhã pensando na folha de pagamento.",
+      "Nenhum algoritmo olha nos olhos de um cliente antes de dar a palavra.",
+      "A máquina calcula. Quem responde pelo resultado é gente.",
+      "Por isso usamos Inteligência Artificial: para que as pessoas pensem com mais tempo, mais clareza e mais coragem.",
+      "Tecnologia é meio. O fim sempre foi humano."
+    ]
+  },
+  "decisoes": {
+    "titulo": "Quem faz o quê em uma decisão",
+    "texto": "Escolha uma decisão comum em qualquer empresa e veja como dividimos o trabalho entre a ferramenta e as pessoas.",
+    "itens": [
+      { "nome": "Rever preços", "ia": ["Calcula a margem de cada produto", "Compara o histórico de vendas e descontos", "Simula o efeito de cada reajuste"], "gente": ["Conhece o cliente que vai reclamar primeiro", "Decide que posição a marca quer ocupar", "Prepara o vendedor para defender o preço"] },
+      { "nome": "Promover um líder", "ia": ["Reúne metas, entregas e histórico", "Organiza as avaliações recebidas", "Aponta lacunas de formação"], "gente": ["Percebe como a equipe reage a essa pessoa", "Pergunta se ela quer mesmo liderar", "Acompanha a passagem de colega para chefe"] },
+      { "nome": "Definir metas", "ia": ["Lê sazonalidade e tendência", "Projeta cenários por região e canal", "Avisa cedo quando o ritmo cai"], "gente": ["Separa o que é difícil do que é impossível", "Negocia o compromisso com quem vai executar", "Vai a campo entender o que o número não conta"] },
+      { "nome": "Abrir uma unidade", "ia": ["Cruza dados de demanda e concorrência", "Compara pontos e custos", "Estima prazos e necessidade de caixa"], "gente": ["Escolhe quem vai cuidar da nova casa", "Avalia se a operação atual aguenta a distância", "Assume o risco e o momento"] }
+    ]
+  },
+  "metodo": {
+    "titulo": "Do emaranhado à direção",
+    "texto": "Quatro etapas, feitas junto com a sua equipe. Cada uma termina com uma decisão tomada.",
+    "etapas": [
+      { "titulo": "Diagnóstico", "texto": "Ouvimos pessoas, lemos números e acompanhamos a operação de perto.", "resultado": "Você sabe o que é causa e o que é sintoma." },
+      { "titulo": "Plano de ação", "texto": "Escolhemos poucas prioridades, com responsável, prazo e indicador.", "resultado": "Todos sabem o que vem primeiro e por quê." },
+      { "titulo": "Implantação", "texto": "Trabalhamos ao lado da equipe para o plano sair do papel e entrar na rotina.", "resultado": "A mudança aparece no dia a dia." },
+      { "titulo": "Acompanhamento", "texto": "Mantemos os rituais de resultado e corrigimos o rumo quando preciso.", "resultado": "A empresa passa a conduzir o processo sozinha." }
+    ]
+  },
+  "fundador": {
+    "nome": "Santiago Póvoa",
+    "cargo": "Fundador da RS ATIVOS",
+    "citacao": "Já liderei uma estrutura de mais de 700 pessoas, e aprendi que ninguém lidera 700 pessoas. Você lidera 10. E esses 10 precisam saber liderar os próximos 50.",
+    "paragrafos": [
+      "Santiago construiu a carreira em vendas e gestão, com equipes grandes e meta todo mês, em indústrias, shopping centers e negócios imobiliários. Fundou a RS ATIVOS para levar essa experiência a empresas que não têm uma diretoria inteira à disposição.",
+      "Ao lado da prática executiva, estuda comportamento humano. Essa combinação está na origem do que a RS ATIVOS chama de inteligência humana aplicada aos negócios."
+    ],
+    "trajetoria": [
+      { "periodo": "2020 a hoje", "empresa": "RS ATIVOS", "papel": "Fundador. Consultoria em gestão, vendas e reestruturação." },
+      { "periodo": "2023 a 2025", "empresa": "Shopping Estação Goiânia", "papel": "Superintendente, à frente da reestruturação do empreendimento, pela RS ATIVOS." },
+      { "periodo": "2017 a 2020", "empresa": "Grupo José Alves", "papel": "Diretor superintendente dos negócios imobiliários." },
+      { "periodo": "2014 a 2017", "empresa": "BRMALLS, hoje Allos", "papel": "Superintendente de dois shopping centers em Goiânia." },
+      { "periodo": "2004 a 2014", "empresa": "Coca-Cola Goiás e Tocantins", "papel": "Diretor comercial." },
+      { "periodo": "1999 a 2004", "empresa": "Ambev", "papel": "Supervisor de vendas, gerente de vendas e marketing e gerente de projetos." }
+    ],
+    "formacao": "Administração de Empresas (ULBRA), MBA em Gestão Empresarial (FGV) e extensão em Fusões e Aquisições (Insper)."
+  },
+  "insights": {
+    "titulo": "RS Insights",
+    "texto": "Ideias sobre gestão, vendas, liderança e tecnologia, escritas para quem tem uma empresa para tocar."
+  },
+  "contato": {
+    "titulo": "Vamos conversar sobre a sua empresa.",
+    "texto": "Conte o que está acontecendo e sugira um horário. A primeira conversa serve para entender o momento do negócio e avaliar se podemos ajudar."
+  }
+}

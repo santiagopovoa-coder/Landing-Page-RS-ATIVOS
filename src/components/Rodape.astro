@@ -1,0 +1,30 @@
+---
+import { contato, linkWhatsApp, telefoneFormatado } from '../lib/contato';
+const zap = linkWhatsApp('Olá! Vim pelo site da RS ATIVOS e gostaria de conversar sobre a minha empresa.');
+const ano = new Date().getFullYear();
+---
+<footer class="rodape">
+  <div class="dentro rodape-grade">
+    <img src="/logo-rs-ativos.svg" alt="RS ATIVOS" width="1025" height="1098" loading="lazy" />
+    <p class="rodape-frase">Inteligência que transforma negócios.<br /><span lang="en">Human Intelligence for Business</span></p>
+    <nav aria-label="Rodapé">
+      <a href="/#solucoes">Soluções</a>
+      <a href="/#metodo">Método</a>
+      <a href="/insights/">RS Insights</a>
+      <a href="/#contato">Contato</a>
+      <a href="/privacidade/">Privacidade</a>
+    </nav>
+    <address>
+      {contato.whatsapp && <a href={linkWhatsApp('Olá! Vim pelo site da RS ATIVOS.')} target="_blank" rel="noopener">{telefoneFormatado}</a>}
+      {contato.email && <a href={`mailto:${contato.email}`}>{contato.email}</a>}
+      {contato.linkedin && <a href={contato.linkedin} target="_blank" rel="noopener">LinkedIn</a>}
+      <span>{contato.cidade}</span>
+    </address>
+  </div>
+  <p class="dentro rodape-fim">© {ano} RS ATIVOS</p>
+  {contato.whatsapp && (
+    <a class="zap" href={zap} target="_blank" rel="noopener" aria-label="Conversar pelo WhatsApp (abre em nova aba)">
+      <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.300-1.200l-.3-.2-3 .8.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200Zm4.600-6.100c-.3-.1-1.500-.7-1.700-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.200-.3.200-.5.100-1.500-.7-2.500-1.300-3.400-3-.3-.4.300-.4.700-1.300.1-.2 0-.3 0-.5l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.100-.7.300-.8.800-1 1.700-.8 2.700.2 1 .8 1.900 1.900 3.200 2.100 2.200 3.900 2.900 5.200 3.100.9.200 1.800 0 2.400-.5.500-.4.800-1 .8-1.600 0-.2-.300-.3-.600-.600Z"/></svg>
+    </a>
+  )}
+</footer>

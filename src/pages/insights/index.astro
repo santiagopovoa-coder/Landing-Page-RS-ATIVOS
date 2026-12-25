@@ -1,0 +1,19 @@
+---
+import Base from '../../layouts/Base.astro';
+import ListaArtigos from '../../components/ListaArtigos.astro';
+import home from '../../data/home.json';
+import { artigosPublicados } from '../../lib/insights';
+import { CATEGORIAS } from '../../lib/categorias';
+const artigos = await artigosPublicados();
+const usadas = CATEGORIAS.filter((c) => artigos.some((a) => a.data.categoria === c));
+---
+<Base titulo="RS Insights | RS ATIVOS" descricao={home.insights.texto}>
+  <section class="cabeca"><div class="dentro"><h1>{home.insights.titulo}</h1><p>{home.insights.texto}</p></div></section>
+  <section class="claro secao"><div class="dentro">
+    <div class="opcoes filtro" id="filtro" role="group" aria-label="Filtrar por tema">
+      <button type="button" aria-pressed="true" data-filtro="">Todos</button>
+      {usadas.map((c) => <button type="button" aria-pressed="false" data-filtro={c}>{c}</button>)}
+    </div>
+    <ListaArtigos artigos={artigos} nivel="h2" />
+  </div></section>
+</Base>

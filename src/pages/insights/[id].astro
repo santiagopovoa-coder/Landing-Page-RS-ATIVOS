@@ -1,0 +1,30 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { artigosPublicados, dataPorExtenso, minutosDeLeitura } from '../../lib/insights';
+
+export async function getStaticPaths() {
+  const artigos = await artigosPublicados();
+  return artigos.map((artigo, i) => ({ params: { id: artigo.id }, props: { artigo, proximo: artigos[(i + 1) % artigos.length] } }));
+}
+interface Props { artigo: CollectionEntry<'insights'>; proximo: CollectionEntry<'insights'> }
+const { artigo, proximo } = Astro.props;
+const { titulo, resumo, categoria, data, autor } = artigo.data;
+const { Content } = await render(artigo);
+const dados = { '@context': 'https://schema.org', '@type': 'Article', headline: titulo, description: resumo, datePublished: data.toISOString().slice(0, 10), inLanguage: 'pt-BR', author: { '@type': autor === 'RS ATIVOS' ? 'Organization' : 'Person', name: autor }, publisher: { '@type': 'Organization', name: 'RS ATIVOS' }, mainEntityOfPage: new URL(Astro.url.pathname, Astro.site) };
+---
+<Base titulo={`${titulo} | RS Insights`} descricao={resumo} tipo="article" dados={dados}>
+  <article>
+    <header class="cabeca"><div class="dentro">
+      <a class="voltar" href="/insights/">RS Insights</a>
+      <h1>{titulo}</h1>
+      <p>{resumo}</p>
+      <p class="artigo-dados">{categoria} · <time datetime={data.toISOString().slice(0, 10)}>{dataPorExtenso(data)}</time> · {minutosDeLeitura(artigo)} min de leitura · {autor}</p>
+    </div></header>
+    <div class="claro secao"><div class="dentro prosa"><Content /></div></div>
+  </article>
+  <aside class="secao proximo" aria-label="Continue lendo"><div class="dentro">
+    {proximo.id !== artigo.id && <div><p>Leia em seguida</p><a href={`/insights/${proximo.id}/`}>{proximo.data.titulo}</a></div>}
+    <a class="botao" href="/#contato">Agendar conversa estratégica</a>
+  </div></aside>
+</Base>
