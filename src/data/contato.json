@@ -1,7 +1,7 @@
 {
   "whatsapp": "5562996110003",
   "email": "santiago@rsativos.com.br",
-  "formEndpoint": "",
+  "formEndpoint": "/contato.php",
   "cidade": "Goiânia, Goiás",
   "linkedin": ""
 }

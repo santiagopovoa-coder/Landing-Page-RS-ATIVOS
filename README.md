@@ -30,9 +30,16 @@ Se uma foto não existir, a seção se ajusta sem ela.
 
 Em `/admin/` há um painel ([Sveltia CMS](https://github.com/sveltia/sveltia-cms)) para escrever artigos e mudar textos sem mexer em código. Entre com um token do GitHub que tenha permissão de escrita em conteúdo neste repositório. Cada gravação cria um commit em `main`. O site só muda no ar depois de um novo build, então vale usar uma hospedagem que publique a cada commit.
 
+## Publicar na KingHost
+
+1. `npm run build` gera a pasta `dist/`.
+2. Envie o conteúdo de `dist/`, incluindo o arquivo `.htaccess`, para a pasta `www` da hospedagem, por FTP ou WebFTP.
+
+O e-mail do domínio não depende desses arquivos.
+
 ## Formulário de contato
 
-1. Com `formEndpoint` preenchido, os dados são enviados por POST, em JSON, para esse endereço.
+1. Com `formEndpoint` preenchido, os dados são enviados por POST, em JSON, para esse endereço. Hoje é `/contato.php`, que envia por e-mail usando o servidor da hospedagem. Destino e remetente ficam no início de `public/contato.php`, e o remetente precisa ser uma conta que exista no domínio. No `npm run dev` o PHP não roda e o formulário mostra a saída pelo WhatsApp.
 2. Sem `formEndpoint`, o visitante recebe a mensagem pronta para enviar pelo WhatsApp ou, se não houver número, por e-mail.
 3. Sem nenhum dos três, o site avisa que o envio não está ativo.
 
