@@ -1,0 +1,14 @@
+---
+import resultados from '../data/resultados.json';
+import Reserva from './Reserva.astro';
+import { previa } from '../lib/previa';
+type Depoimento = { texto: string; nome: string; cargo: string };
+const lista = resultados.depoimentos as Depoimento[];
+---
+{(lista.length > 0 || previa) && <section class="secao"><div class="dentro">
+  <h2>O que dizem os clientes</h2>
+  <div class="depoimentos">
+    {lista.map((d) => <figure><blockquote>{d.texto}</blockquote><figcaption>{d.nome}<span>{d.cargo}</span></figcaption></figure>)}
+    {!lista.length && previa && [1, 2, 3].map(() => <Reserva titulo="Depoimento autorizado"><p>Duas ou três frases do cliente sobre o que mudou, com nome, cargo e empresa.</p></Reserva>)}
+  </div>
+</div></section>}

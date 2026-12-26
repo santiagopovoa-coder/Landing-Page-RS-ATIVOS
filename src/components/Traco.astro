@@ -1,0 +1,11 @@
+---
+import { tracos } from '../lib/tracos';
+interface Props { tipo: string; classe?: string }
+const { tipo, classe = '' } = Astro.props;
+const t = tracos[tipo];
+---
+<svg class:list={['traco', classe]} viewBox="0 0 480 360" fill="none" aria-hidden="true">
+  {t.linhas.map((d) => <path d={d} />)}
+  <path class="escolha" d={t.destaque} />
+  {t.pontos?.map(([x, y]) => <path class="no" d={`M${x} ${y}h.01`} />)}
+</svg>

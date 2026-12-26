@@ -1,0 +1,46 @@
+<section class="secao escuro" id="simulador"><div class="dentro">
+  <div class="abre"><h2>Onde 1% pesa mais no seu lucro?</h2><p>Informe três números da sua empresa e compare o efeito de melhorar 1% em cada frente. É uma simulação aritmética, com as outras variáveis paradas.</p></div>
+  <div class="simulador">
+    <form>
+      <label for="s-receita">Faturamento por mês (R$)</label><input id="s-receita" inputmode="numeric" value="500.000" autocomplete="off" />
+      <label for="s-variavel">Custos variáveis: <output id="s-variavel-v" for="s-variavel">65%</output> do faturamento</label><input id="s-variavel" type="range" min="10" max="95" value="65" />
+      <p class="dica">Compra ou produção, impostos sobre a venda, comissão e frete.</p>
+      <label for="s-fixa">Despesas fixas por mês (R$)</label><input id="s-fixa" inputmode="numeric" value="140.000" autocomplete="off" />
+    </form>
+    <div>
+      <p class="lucro" id="s-lucro" aria-live="polite">Lucro atual: R$ 35.000 por mês</p>
+      <dl class="barras" id="s-barras">
+        {[['preco', '1% a mais no preço'], ['variavel', '1% a menos nos custos variáveis'], ['volume', '1% a mais em volume vendido'], ['fixa', '1% a menos nas despesas fixas']].map(([k, t]) => <div data-k={k}><dt>{t}</dt><dd><span></span></dd></div>)}
+      </dl>
+      <p class="dica" id="s-frase"></p>
+    </div>
+  </div>
+</div></section>
+<script>
+  const c = (id: string) => document.getElementById(id) as HTMLInputElement;
+  const numero = (el: HTMLInputElement) => Number(el.value.replace(/\D/g, '').slice(0, 12));
+  const real = (v: number) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
+  const [receita, variavel, fixa] = ['s-receita', 's-variavel', 's-fixa'].map(c);
+  const nomes: Record<string, string> = { preco: 'o preço', variavel: 'o custo variável', volume: 'o volume', fixa: 'a despesa fixa' };
+  const calcular = () => {
+    const r = numero(receita), cv = Number(variavel.value) / 100, f = numero(fixa);
+    c('s-variavel-v').textContent = `${variavel.value}%`;
+    const lucro = r * (1 - cv) - f;
+    const ganho: Record<string, number> = { preco: r * 0.01, variavel: r * cv * 0.01, volume: r * (1 - cv) * 0.01, fixa: f * 0.01 };
+    const max = Math.max(...Object.values(ganho), 1);
+    c('s-lucro').textContent = lucro >= 0 ? `Lucro atual: ${real(lucro)} por mês` : `Prejuízo atual: ${real(-lucro)} por mês`;
+    document.querySelectorAll<HTMLElement>('#s-barras > div').forEach((d) => {
+      const v = ganho[d.dataset.k!];
+      const dd = d.querySelector('dd')!;
+      dd.style.setProperty('--v', `${(v / max) * 100}%`);
+      dd.firstElementChild!.textContent = `+${real(v)}`;
+      d.classList.toggle('agora', v === max);
+    });
+    const maior = Object.keys(ganho).sort((a, b) => ganho[b] - ganho[a])[0];
+    c('s-frase').textContent = r ? `Neste cenário, ${nomes[maior]} é a frente que mais pesa: ${real(ganho[maior])} por mês${lucro > 0 ? `, ou ${((ganho[maior] / lucro) * 100).toLocaleString('pt-BR', { maximumFractionDigits: 1 })}% do lucro atual` : ''}. Na prática, mexer em preço também afeta o volume. É aí que entra a análise.` : 'Informe o faturamento para ver a comparação.';
+  };
+  for (const el of [receita, fixa]) el.addEventListener('input', () => { el.value = numero(el).toLocaleString('pt-BR'); });
+  document.querySelector('.simulador form')!.addEventListener('input', calcular);
+  document.querySelector('.simulador form')!.addEventListener('submit', (e) => e.preventDefault());
+  calcular();
+</script>

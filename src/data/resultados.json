@@ -1,0 +1,17 @@
+{
+  "seo": {
+    "titulo": "Resultados | RS ATIVOS",
+    "descricao": "A trajetória em números, os indicadores que acompanhamos em cada projeto e um simulador para ver o que mais pesa no lucro da sua empresa."
+  },
+  "titulo": "Resultado bom é o que se consegue explicar.",
+  "texto": "Todo projeto começa com um ponto de partida medido e termina com a comparação. Sem isso, melhora é só impressão.",
+  "trajetoria": [
+    { "valor": "1999", "texto": "Início da carreira do fundador em vendas e gestão" },
+    { "valor": "+700", "texto": "Pessoas na maior estrutura que ele liderou" },
+    { "valor": "10 anos", "texto": "À frente da área comercial da Coca-Cola em Goiás e Tocantins" },
+    { "valor": "3", "texto": "Shopping centers sob sua superintendência em Goiânia" }
+  ],
+  "indicadores": [],
+  "casos": [],
+  "depoimentos": []
+}

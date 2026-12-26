@@ -1,0 +1,67 @@
+{
+  "seo": {
+    "titulo": "Sobre nós | RS ATIVOS",
+    "descricao": "História, missão, visão, valores e manifesto da RS ATIVOS, consultoria de gestão empresarial fundada por Santiago Póvoa em Goiânia."
+  },
+  "titulo": "Gestão feita por quem já esteve do outro lado da mesa.",
+  "texto": "A RS ATIVOS leva a experiência de uma diretoria executiva a empresas que ainda não têm uma.",
+  "historia": {
+    "titulo": "Nossa história",
+    "paragrafos": [
+      "A RS ATIVOS nasceu da carreira executiva de Santiago Póvoa em vendas e gestão, construída desde 1999 em indústrias de bebidas, shopping centers e negócios imobiliários.",
+      "Em 2020, essa experiência virou consultoria. O trabalho começou pela estruturação de vendas e distribuição para indústrias de alimentos e chegou à reestruturação de um shopping center inteiro, conduzida por dentro.",
+      "Hoje atendemos empresários e executivos em estratégia, área comercial, expansão e geração de valor, sempre ao lado da equipe que vai executar."
+    ]
+  },
+  "missao": "Transformar conhecimento, experiência e tecnologia em decisões melhores e resultados empresariais.",
+  "visao": "Ser referência em inteligência humana aplicada aos negócios para pequenas e médias empresas.",
+  "valores": [
+    { "nome": "Gente no centro", "texto": "Empresas são construídas, lideradas e transformadas por pessoas." },
+    { "nome": "Verdade com número", "texto": "Dizemos o que os dados mostram, inclusive quando incomoda." },
+    { "nome": "Execução", "texto": "Um plano só vale quando entra na rotina da equipe." },
+    { "nome": "Proximidade", "texto": "Trabalhamos dentro da operação, com quem faz acontecer." },
+    { "nome": "Tecnologia como meio", "texto": "A ferramenta amplia a análise. A responsabilidade continua humana." }
+  ],
+  "manifesto": {
+    "titulo": "O futuro dos negócios continua sendo humano.",
+    "paragrafos": [
+      "A tecnologia evolui exponencialmente. A Inteligência Artificial amplia nossa capacidade de analisar dados, identificar padrões, automatizar processos e gerar conhecimento.",
+      "Mas empresas continuam sendo construídas por pessoas, lideradas por pessoas e transformadas pelas decisões de pessoas.",
+      "Na RS ATIVOS, somos especializados em Inteligência Humana Aplicada aos Negócios.",
+      "Combinamos experiência executiva, conhecimento em gestão empresarial, compreensão do comportamento humano e inteligência analítica para desenvolver empresas e seus líderes.",
+      "Utilizamos a Inteligência Artificial como ferramenta para potencializar nossa capacidade de compreender, analisar, planejar e executar.",
+      "Entendemos que a tecnologia é meio, e não fim.",
+      "O verdadeiro diferencial competitivo está na capacidade humana de interpretar cenários, compreender pessoas, formular estratégias, tomar decisões e transformar conhecimento em ação."
+    ],
+    "fecho": "A tecnologia potencializa. As pessoas transformam."
+  },
+  "fundador": {
+    "nome": "Santiago Póvoa",
+    "cargo": "Fundador",
+    "citacao": "Ninguém lidera 700 pessoas. Você lidera 10. E esses 10 precisam saber liderar os próximos 50.",
+    "paragrafos": [
+      "Santiago construiu a carreira em vendas e gestão, com equipes grandes e meta todo mês. Ao lado da prática executiva, estuda comportamento humano, base do que a RS ATIVOS chama de inteligência humana aplicada aos negócios."
+    ],
+    "formacao": [
+      "Administração de Empresas, ULBRA",
+      "MBA em Gestão Empresarial, FGV",
+      "Fusões e Aquisições, Insper (extensão)",
+      "Coaching Executivo, Sociedade Brasileira de Coaching"
+    ],
+    "trajetoria": [
+      { "periodo": "2020 a hoje", "empresa": "RS ATIVOS", "papel": "Fundador. Consultoria em gestão, vendas e reestruturação." },
+      { "periodo": "2023 a 2025", "empresa": "Shopping Estação Goiânia", "papel": "Superintendente na reestruturação do empreendimento, pela RS ATIVOS." },
+      { "periodo": "2017 a 2020", "empresa": "Grupo José Alves", "papel": "Diretor superintendente dos negócios imobiliários." },
+      { "periodo": "2014 a 2017", "empresa": "BRMALLS, hoje Allos", "papel": "Superintendente de dois shopping centers em Goiânia." },
+      { "periodo": "2004 a 2014", "empresa": "Coca-Cola Goiás e Tocantins", "papel": "Diretor comercial." },
+      { "periodo": "1999 a 2004", "empresa": "Ambev", "papel": "Supervisão, gerência de vendas e marketing e gerência de projetos." }
+    ]
+  },
+  "equipe": [],
+  "diferenciais": [
+    { "nome": "Experiência de operação", "texto": "As recomendações vêm de quem já montou rota, contratou gerente e fechou resultado." },
+    { "nome": "Presença na implantação", "texto": "O trabalho segue depois do plano, com acompanhamento em campo e rituais de resultado." },
+    { "nome": "Leitura de pessoas", "texto": "Perfil, motivação e liderança entram na análise com o mesmo peso dos números." },
+    { "nome": "Tecnologia com critério", "texto": "A Inteligência Artificial acelera a análise. Ela não decide pela sua empresa." }
+  ]
+}

@@ -1,0 +1,78 @@
+---
+import { Picture } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Traco from '../components/Traco.astro';
+import Metodo from '../components/Metodo.astro';
+import Trajetoria from '../components/Trajetoria.astro';
+import Depoimentos from '../components/Depoimentos.astro';
+import ListaArtigos from '../components/ListaArtigos.astro';
+import Chamada from '../components/Chamada.astro';
+import mesa from '../assets/fotos/mesa.jpg';
+import home from '../data/home.json';
+import servicos from '../data/servicos.json';
+import { artigosPublicados } from '../lib/insights';
+const artigos = (await artigosPublicados()).slice(0, 3);
+
+// Os cenários saem da ponta do lápis da foto (993, 770 na imagem de 2200 x 1228)
+const cenarios = Array.from({ length: 23 }, (_, i) => {
+  const t = i / 22;
+  const y = 40 + t * 1120;
+  return `M993 770C${1180 + t * 60} ${760 - (1 - t) * 60} ${1480 - t * 40} ${(y * 0.62 + 770 * 0.38).toFixed(0)} 2210 ${y.toFixed(0)}`;
+});
+---
+<Base titulo={home.seo.titulo} descricao={home.seo.descricao}>
+  <section class="hero">
+    <div class="cena">
+      <Picture src={mesa} formats={['avif', 'webp']} widths={[800, 1200, 1700, 2200]} sizes="(max-width: 860px) 190vw, 115vw" alt="Mão desenhando um plano a lápis sobre uma mesa de trabalho, ao lado de um notebook" loading="eager" fetchpriority="high" />
+      <svg id="cenarios" viewBox="0 0 2200 1228" fill="none" aria-hidden="true">
+        {cenarios.map((d) => <path d={d} pathLength="1" />)}
+        <path class="escolha" d={cenarios[5]} pathLength="1" />
+      </svg>
+    </div>
+    <div class="dentro">
+      <h1>{home.hero.titulo}</h1>
+      <p class="lide">{home.hero.texto}</p>
+      <p class="acoes"><a class="botao" href="/contato/">Agendar conversa</a><a class="elo" href="/servicos/">Conhecer os serviços</a></p>
+      <p class="legenda">{home.hero.legenda}</p>
+    </div>
+  </section>
+
+  <section class="secao"><div class="dentro">
+    <div class="abre"><h2>{home.essencia.titulo}</h2><p>{home.essencia.texto}</p></div>
+    <div class="essencia">
+      <ul>{home.essencia.itens.map((i) => <li><h3>{i.nome}</h3><p>{i.texto}</p></li>)}</ul>
+      <svg viewBox="0 0 300 500" preserveAspectRatio="none" fill="none" aria-hidden="true">{[50, 150, 250, 350, 450].map((y) => <path d={`M0 ${y}C150 ${y} 140 250 300 250`} />)}</svg>
+      <p class="saida">{home.essencia.saida}</p>
+    </div>
+  </div></section>
+
+  <section class="secao escuro"><div class="dentro">
+    <div class="abre"><h2>{home.servicos.titulo}</h2><p>{home.servicos.texto}</p></div>
+    <ul class="frentes">
+      {servicos.itens.map((s) => <li><a href={`/servicos/${s.slug}/`}><Traco tipo={s.slug} /><h3>{s.nome}</h3><p>{s.resumo}</p><span class="elo">Ver o serviço</span></a></li>)}
+    </ul>
+  </div></section>
+
+  <Metodo />
+
+  <section class="secao"><div class="dentro">
+    <div class="abre"><h2>{home.resultados.titulo}</h2><p>{home.resultados.texto}</p></div>
+    <Trajetoria />
+    <p class="depois"><a class="elo" href="/resultados/">Ver como medimos resultado</a></p>
+  </div></section>
+
+  <Depoimentos />
+
+  <section class="faixa"><div class="dentro">
+    <p class="frase">{home.manifesto.frase.split(/(?<=\.) /).map((f) => <span>{f} </span>)}</p>
+    <div><p>{home.manifesto.texto}</p><a class="elo" href="/sobre/#manifesto">Ler o manifesto</a></div>
+  </div></section>
+
+  <section class="secao"><div class="dentro">
+    <div class="abre"><h2>Insights para quem decide</h2><p>Artigos curtos sobre estratégia, mercado e gestão.</p></div>
+    <ListaArtigos artigos={artigos} />
+    <p class="depois"><a class="elo" href="/insights/">Ver todos os artigos</a></p>
+  </div></section>
+
+  <Chamada />
+</Base>

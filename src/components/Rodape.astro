@@ -1,0 +1,29 @@
+---
+import servicos from '../data/servicos.json';
+import { contato, linkWhatsApp, telefoneFormatado } from '../lib/contato';
+const zap = linkWhatsApp('Olá! Vim pelo site da RS ATIVOS e gostaria de conversar sobre a minha empresa.');
+---
+<footer class="rodape">
+  <div class="dentro rodape-grade">
+    <div>
+      <img src="/logo-rs-ativos.svg" alt="RS ATIVOS" width="1025" height="1098" loading="lazy" />
+      <p>Inteligência que transforma negócios.</p>
+    </div>
+    <nav aria-label="Serviços"><h2>Serviços</h2>{servicos.itens.map((s) => <a href={`/servicos/${s.slug}/`}>{s.nome}</a>)}</nav>
+    <nav aria-label="Empresa"><h2>Empresa</h2><a href="/sobre/">Sobre nós</a><a href="/resultados/">Resultados</a><a href="/insights/">Insights</a><a href="/privacidade/">Privacidade</a></nav>
+    <address><h2>Contato</h2>
+      {zap && <a href={zap} target="_blank" rel="noopener" data-evento="whatsapp">WhatsApp {telefoneFormatado}</a>}
+      {contato.email && <a href={`mailto:${contato.email}`}>{contato.email}</a>}
+      {contato.linkedin && <a href={contato.linkedin} target="_blank" rel="noopener" data-evento="linkedin">LinkedIn</a>}
+      <span>{contato.cidade}</span>
+    </address>
+  </div>
+  <p class="dentro rodape-fim">© {new Date().getFullYear()} RS ATIVOS {contato.ga4 && <button type="button" id="rever-cookies">Preferências de cookies</button>}</p>
+{zap && <a class="zap" href={zap} target="_blank" rel="noopener" data-evento="whatsapp" aria-label="Conversar pelo WhatsApp (abre em nova aba)">
+  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 21l1.500-4.600A9 9 0 1 1 7.800 19.600L3 21Z" /><path d="M9 8.200c-.6 2.600 3.400 6.800 6.300 6.700l.9-1.700-2.100-1.200-1 .9c-1-.5-1.700-1.200-2.100-2.100l.9-1L10.700 7.700 9 8.200Z" /></svg>
+  <span>WhatsApp</span></a>}
+</footer>
+{contato.ga4 && <div class="cookies" id="cookies" data-ga4={contato.ga4} role="region" aria-label="Cookies" hidden>
+  <p>Podemos usar cookies de medição para entender como o site é usado? <a href="/privacidade/">Saiba mais</a></p>
+  <div><button type="button" class="botao" data-aceita="sim">Aceitar</button><button type="button" class="botao vazado" data-aceita="nao">Recusar</button></div>
+</div>}

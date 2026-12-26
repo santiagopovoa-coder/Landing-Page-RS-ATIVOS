@@ -1,0 +1,4 @@
+---
+import resultados from '../data/resultados.json';
+---
+<dl class="numeros">{resultados.trajetoria.map((n) => <div><dt>{n.texto}</dt><dd>{n.valor}</dd></div>)}</dl>

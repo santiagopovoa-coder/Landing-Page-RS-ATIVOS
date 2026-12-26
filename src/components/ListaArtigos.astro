@@ -1,0 +1,11 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { minutosDeLeitura } from '../lib/insights';
+interface Props { artigos: CollectionEntry<'insights'>[]; nivel?: 'h2' | 'h3' }
+const { artigos, nivel: Titulo = 'h3' } = Astro.props;
+---
+<ul class="artigos">
+  {artigos.map((a) => <li data-categoria={a.data.categoria}><a href={`/insights/${a.id}/`}>
+    <span class="meta">{a.data.categoria}, {minutosDeLeitura(a)} min</span>
+    <Titulo>{a.data.titulo}</Titulo><p>{a.data.resumo}</p></a></li>)}
+</ul>

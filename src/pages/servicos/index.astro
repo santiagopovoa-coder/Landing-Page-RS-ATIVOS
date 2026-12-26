@@ -1,0 +1,17 @@
+---
+import Base from '../../layouts/Base.astro';
+import Traco from '../../components/Traco.astro';
+import Metodo from '../../components/Metodo.astro';
+import Chamada from '../../components/Chamada.astro';
+import servicos from '../../data/servicos.json';
+---
+<Base titulo={servicos.seo.titulo} descricao={servicos.seo.descricao} trilha={[['Início', '/'], ['Serviços', '/servicos/']]}>
+  <section class="cabeca"><div class="dentro"><h1>{servicos.titulo}</h1><p class="lide">{servicos.texto}</p></div></section>
+  <section class="secao"><div class="dentro">
+    <h2>Qual destas frases você já disse?</h2>
+    <ul class="situacoes">{servicos.itens.map((s) => <li><a href={`/servicos/${s.slug}/`}>
+      <Traco tipo={s.slug} /><p class="fala">{s.situacao}</p><div><h3>{s.nome}</h3><p>{s.resumo}</p><span class="elo">Ver o serviço</span></div></a></li>)}</ul>
+  </div></section>
+  <Metodo />
+  <Chamada />
+</Base>

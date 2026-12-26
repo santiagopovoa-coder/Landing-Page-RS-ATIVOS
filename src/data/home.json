@@ -1,0 +1,48 @@
+{
+  "seo": {
+    "titulo": "RS ATIVOS | Gestão empresarial e mentoria estratégica",
+    "descricao": "Consultoria em estratégia empresarial, estruturação comercial, expansão de negócios e geração de valor. Inteligência humana aplicada aos negócios, em Goiânia."
+  },
+  "hero": {
+    "titulo": "Valor se constrói decisão a decisão.",
+    "texto": "Gestão empresarial e mentoria estratégica para empresas que precisam ajustar o caminho.",
+    "legenda": "Cada linha é um cenário possível. Escolher uma delas é trabalho de gente."
+  },
+  "essencia": {
+    "titulo": "Inteligência humana aplicada aos negócios",
+    "texto": "Cinco competências trabalham juntas em cada projeto. O objetivo é um só: transformar conhecimento, experiência e tecnologia em decisões melhores e resultados empresariais.",
+    "itens": [
+      { "nome": "Experiência executiva", "texto": "Quem orienta já respondeu por equipe, meta e lucro." },
+      { "nome": "Ciência do comportamento", "texto": "Entender como as pessoas decidem, vendem e lideram." },
+      { "nome": "Conhecimento de gestão", "texto": "Processo, indicador e rotina no tamanho da empresa." },
+      { "nome": "Capacidade analítica", "texto": "Número lido com contexto, antes de virar opinião." },
+      { "nome": "Tecnologia", "texto": "Inteligência Artificial para analisar mais, em menos tempo." }
+    ],
+    "saida": "Decisões melhores"
+  },
+  "servicos": {
+    "titulo": "Quatro frentes para fazer a empresa valer mais",
+    "texto": "Você pode começar por uma delas. O diagnóstico mostra qual vem primeiro."
+  },
+  "metodo": {
+    "titulo": "Como ajustamos o caminho",
+    "etapas": [
+      { "nome": "Diagnóstico", "texto": "Ouvimos pessoas, lemos números e acompanhamos a operação.", "saida": "Você sabe o que é causa e o que é sintoma." },
+      { "nome": "Plano de ação", "texto": "Escolhemos poucas prioridades, com responsável, prazo e indicador.", "saida": "Todos sabem o que vem primeiro e por quê." },
+      { "nome": "Implantação", "texto": "Trabalhamos ao lado da equipe até o plano entrar na rotina.", "saida": "A mudança aparece no dia a dia." },
+      { "nome": "Acompanhamento", "texto": "Mantemos os rituais de resultado e corrigimos o rumo quando preciso.", "saida": "A empresa passa a conduzir o processo sozinha." }
+    ]
+  },
+  "resultados": {
+    "titulo": "Experiência de quem já respondeu pelo resultado",
+    "texto": "Antes de aconselhar empresários, o fundador da RS ATIVOS passou duas décadas em vendas e gestão, com equipe grande e meta todo mês."
+  },
+  "manifesto": {
+    "frase": "A tecnologia potencializa. As pessoas transformam.",
+    "texto": "Usamos Inteligência Artificial para compreender, analisar, planejar e executar melhor. A tecnologia é meio, e não fim."
+  },
+  "chamada": {
+    "titulo": "Qual decisão está parada na sua mesa?",
+    "texto": "Conte o que está acontecendo. A primeira conversa serve para entender o momento da empresa e avaliar se podemos ajudar."
+  }
+}

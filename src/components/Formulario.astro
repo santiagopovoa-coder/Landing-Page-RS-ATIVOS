@@ -1,0 +1,36 @@
+---
+import servicos from '../data/servicos.json';
+import { contato } from '../lib/contato';
+// A segunda pergunta muda conforme a necessidade escolhida
+const perguntas: Record<string, [string, string[]]> = {
+  'estrategia-empresarial': ['O que mais incomoda hoje?', ['Falta direção clara', 'Tudo depende de mim', 'Sócios com visões diferentes', 'Plano que não sai do papel']],
+  'estruturacao-comercial': ['Onde a venda trava?', ['Falta método e previsão', 'Equipe não bate a meta', 'Vende, mas sem margem', 'Preciso formar líderes']],
+  'expansao-de-negocios': ['Qual é o próximo passo?', ['Nova unidade ou região', 'Novo canal de venda', 'Novo produto ou negócio', 'Ainda estou avaliando']],
+  'geracao-de-valor': ['O que você busca?', ['Recuperar margem e caixa', 'Receber um sócio', 'Vender a empresa', 'Preparar a sucessão']],
+  mentoria: ['Para quem seria a mentoria?', ['Para mim', 'Para meus líderes', 'Para sócios ou sucessores']],
+};
+const opcoes = [...servicos.itens.map((s) => [s.slug, s.nome]), ['mentoria', 'Mentoria estratégica'], ['outro', 'Ainda não sei']];
+---
+<form class="form" id="form-contato" data-endpoint={contato.formEndpoint} data-whatsapp={contato.whatsapp} data-email={contato.email} novalidate>
+  <fieldset data-obrigatorio="necessidade"><legend>Sobre o que você quer conversar?</legend>
+    <div class="opcoes">{opcoes.map(([v, t]) => <label class="opcao"><input type="radio" name="necessidade" id={`n-${v}`} value={t} data-slug={v} required /><span>{t}</span></label>)}</div></fieldset>
+  {Object.entries(perguntas).map(([slug, [pergunta, respostas]]) => <fieldset data-para={slug} hidden disabled><legend>{pergunta} <small>opcional</small></legend>
+    <div class="opcoes">{respostas.map((r, i) => <label class="opcao"><input type="radio" name="detalhe" id={`d-${slug}-${i}`} value={r} /><span>{r}</span></label>)}</div></fieldset>)}
+  <div class="campos">
+    <div class="campo"><label for="f-nome">Nome</label><input id="f-nome" name="nome" autocomplete="name" maxlength="120" required /></div>
+    <div class="campo"><label for="f-empresa">Empresa</label><input id="f-empresa" name="empresa" autocomplete="organization" maxlength="160" required /></div>
+    <div class="campo"><label for="f-cargo">Cargo</label><input id="f-cargo" name="cargo" autocomplete="organization-title" maxlength="120" required /></div>
+    <div class="campo"><label for="f-tel">WhatsApp com DDD</label><input id="f-tel" name="telefone" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="30" required /></div>
+    <div class="campo largo"><label for="f-email">E-mail <small>opcional</small></label><input id="f-email" name="email" type="email" autocomplete="email" maxlength="160" /></div>
+    <div class="campo largo"><label for="f-mensagem">Conte um pouco mais <small>opcional</small></label><textarea id="f-mensagem" name="mensagem" rows="3" maxlength="2000"></textarea></div>
+  </div>
+  {contato.agenda
+    ? <p class="agenda-link"><a class="elo" href={contato.agenda} target="_blank" rel="noopener" data-evento="agenda">Prefere escolher o horário agora? Abra a agenda</a></p>
+    : <><fieldset id="agenda" hidden><legend>Sugira um dia <small>opcional, confirmamos com você</small></legend><div class="opcoes" id="dias"></div></fieldset>
+      <fieldset><legend>Melhor período <small>opcional</small></legend><div class="opcoes">{['Manhã', 'Tarde', 'Tanto faz'].map((p, i) => <label class="opcao"><input type="radio" name="periodo" id={`p-${i}`} value={p} /><span>{p}</span></label>)}</div></fieldset></>}
+  <div class="mel" aria-hidden="true"><label>Não preencha<input name="site" tabindex="-1" autocomplete="off" /></label></div>
+  <label class="aceite"><input type="checkbox" id="f-aceite" name="aceite" value="sim" required /><span>Autorizo a RS ATIVOS a usar estes dados para responder ao meu contato, conforme a <a href="/privacidade/">política de privacidade</a>.</span></label>
+  <button class="botao" type="submit">Pedir uma conversa</button>
+  <p id="form-aviso" class="form-aviso" role="status" tabindex="-1"></p>
+  <noscript><p>Para enviar o formulário, ative o JavaScript do navegador.</p></noscript>
+</form>

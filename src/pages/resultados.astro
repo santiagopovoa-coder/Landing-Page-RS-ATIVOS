@@ -1,0 +1,45 @@
+---
+import Base from '../layouts/Base.astro';
+import Trajetoria from '../components/Trajetoria.astro';
+import Depoimentos from '../components/Depoimentos.astro';
+import Simulador from '../components/Simulador.astro';
+import Reserva from '../components/Reserva.astro';
+import Chamada from '../components/Chamada.astro';
+import r from '../data/resultados.json';
+import servicos from '../data/servicos.json';
+import { previa } from '../lib/previa';
+type Indicador = { valor: string; titulo: string; contexto: string; rotuloAntes: string; antes: number; rotuloDepois: string; depois: number };
+type Caso = { setor: string; titulo: string; desafio: string; solucao: string; resultado: string };
+const indicadores = r.indicadores as Indicador[];
+const casos = r.casos as Caso[];
+---
+<Base titulo={r.seo.titulo} descricao={r.seo.descricao} trilha={[['Início', '/'], ['Resultados', '/resultados/']]}>
+  <section class="cabeca"><div class="dentro"><h1>{r.titulo}</h1><p class="lide">{r.texto}</p></div></section>
+
+  <section class="secao"><div class="dentro">
+    <h2>A trajetória em números</h2>
+    <Trajetoria />
+    {indicadores.length > 0 && <>
+      <h3 class="sub">O que mudou nas operações que Santiago Póvoa dirigiu</h3>
+      <div class="indicadores">{indicadores.map((i) => { const max = Math.max(i.antes, i.depois); return (
+        <figure><p class="valor">{i.valor}</p><figcaption><strong>{i.titulo}</strong>{i.contexto}</figcaption>
+          <dl class="barras"><div><dt>{i.rotuloAntes}</dt><dd style={`--v:${(i.antes / max) * 100}%`}></dd></div><div class="agora"><dt>{i.rotuloDepois}</dt><dd style={`--v:${(i.depois / max) * 100}%`}></dd></div></dl>
+        </figure>); })}</div></>}
+  </div></section>
+
+  <Simulador />
+
+  <section class="secao gelo"><div class="dentro">
+    <div class="abre"><h2>O que acompanhamos em cada projeto</h2><p>Os indicadores entram no plano desde o início, e a sua equipe aprende a ler cada um deles.</p></div>
+    <div class="mede">{servicos.itens.map((s) => <div><h3><a href={`/servicos/${s.slug}/`}>{s.nome}</a></h3><ul>{s.resultados.map((x) => <li>{x.mede}</li>)}</ul></div>)}</div>
+  </div></section>
+
+  <section class="secao"><div class="dentro">
+    <div class="abre"><h2>Casos de sucesso</h2><p>Só publicamos histórias e números com autorização de quem viveu cada uma delas.</p></div>
+    {casos.length > 0 && <div class="casos">{casos.map((c) => <article><p class="meta">{c.setor}</p><h3>{c.titulo}</h3><dl><div><dt>Desafio</dt><dd>{c.desafio}</dd></div><div><dt>Trabalho</dt><dd>{c.solucao}</dd></div><div><dt>Resultado</dt><dd>{c.resultado}</dd></div></dl></article>)}</div>}
+    {!casos.length && previa && <div class="depoimentos">{['Estruturação comercial', 'Expansão de negócios', 'Geração de valor'].map((t) => <Reserva titulo={`Caso de ${t.toLowerCase()}`}><p>Setor e porte da empresa.</p><p>Desafio, trabalho feito e resultado, com indicador de antes e depois.</p></Reserva>)}</div>}
+    {!casos.length && !previa && <p><a class="elo" href="/contato/">Conversar sobre a experiência no seu setor</a></p>}
+  </div></section>
+  <Depoimentos />
+  <Chamada />
+</Base>
