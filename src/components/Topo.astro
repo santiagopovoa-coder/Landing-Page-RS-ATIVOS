@@ -1,0 +1,19 @@
+---
+const links = [
+  ['Empresa', '/#empresa'],
+  ['Soluções', '/#solucoes'],
+  ['Método', '/#metodo'],
+  ['Fundador', '/#fundador'],
+  ['Insights', '/insights/'],
+];
+---
+<header class="topo">
+  <div class="topo-dentro">
+    <a class="marca" href="/" aria-label="RS ATIVOS, página inicial"><img src="/logo-rs-ativos.svg" alt="" width="1025" height="1098" /></a>
+    <nav class="menu" id="menu" aria-label="Principal">
+      {links.map(([nome, href]) => <a href={href}>{nome}</a>)}
+      <a class="menu-cta" href="/#contato">Agendar conversa</a>
+    </nav>
+    <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu"><span class="menu-rotulo">Menu</span><i aria-hidden="true"></i></button>
+  </div>
+</header>

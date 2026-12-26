@@ -1,0 +1,23 @@
+---
+import { contato } from '../lib/contato';
+const desafios = ['Organizar a gestão', 'Melhorar as vendas', 'Recuperar resultado', 'Crescer com estrutura', 'Vender a empresa ou receber sócio', 'Mentoria para mim ou para líderes', 'Usar IA com critério', 'Outro assunto'];
+---
+<form class="form" id="form-contato" data-endpoint={contato.formEndpoint} data-whatsapp={contato.whatsapp} data-email={contato.email} novalidate>
+  <div class="campo"><label for="f-nome">Seu nome</label><input id="f-nome" name="nome" autocomplete="name" required /></div>
+  <div class="campo"><label for="f-empresa">Empresa</label><input id="f-empresa" name="empresa" autocomplete="organization" required /></div>
+  <div class="campo"><label for="f-tel">WhatsApp com DDD</label><input id="f-tel" name="telefone" type="tel" inputmode="tel" autocomplete="tel-national" required /></div>
+  <div class="campo"><label for="f-email">E-mail</label><input id="f-email" name="email" type="email" autocomplete="email" required /></div>
+  <div class="campo largo"><label for="f-desafio">O que mais pede atenção hoje?</label>
+    <select id="f-desafio" name="desafio" required><option value="">Escolha uma opção</option>{desafios.map((d) => <option>{d}</option>)}</select></div>
+  <div class="campo largo"><label for="f-mensagem">Conte um pouco mais <small>(opcional)</small></label><textarea id="f-mensagem" name="mensagem" rows="3"></textarea></div>
+  <fieldset class="largo" id="agenda" hidden><legend>Sugira um dia <small>(opcional, confirmamos com você)</small></legend><div class="opcoes" id="dias"></div></fieldset>
+  <fieldset class="largo"><legend>Melhor período <small>(opcional)</small></legend>
+    <div class="opcoes">{['Manhã', 'Tarde', 'Tanto faz'].map((p) => <label class="opcao"><input type="radio" name="periodo" value={p} /><span>{p}</span></label>)}</div></fieldset>
+  <div class="mel" aria-hidden="true"><label>Não preencha<input name="site" tabindex="-1" autocomplete="off" /></label></div>
+  <label class="aceite largo"><input type="checkbox" id="f-aceite" name="aceite" value="sim" required /><span>Autorizo a RS ATIVOS a usar estes dados para responder ao meu contato, conforme a <a href="/privacidade/">política de privacidade</a>.</span></label>
+  <div class="largo form-fim">
+    <button class="botao" type="submit">Solicitar conversa estratégica</button>
+    <p id="form-aviso" class="form-aviso" role="status" tabindex="-1"></p>
+  </div>
+  <noscript><p class="largo">Para enviar o formulário, ative o JavaScript do navegador.</p></noscript>
+</form>

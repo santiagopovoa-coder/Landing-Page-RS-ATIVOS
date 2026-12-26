@@ -1,0 +1,259 @@
+# Painel em /admin. Salvar aqui cria um commit no repositório.
+backend:
+  name: github
+  repo: santiagopovoa-coder/Landing-Page-RS-ATIVOS
+  branch: main
+site_url: https://rsativos.com.br
+logo_url: /favicon.svg
+media_folder: public/imagens
+public_folder: /imagens
+collections:
+  - name: insights
+    label: RS Insights
+    label_singular: Artigo
+    folder: src/content/insights
+    create: true
+    slug: "{{fields.titulo | slugify}}"
+    identifier_field: titulo
+    fields:
+      - { name: titulo, label: Título, widget: string }
+      - { name: resumo, label: "Resumo (até 200 caracteres)", widget: text, maxlength: 200 }
+      - name: categoria
+        label: Tema
+        widget: select
+        options: ["Gestão e execução", "Vendas e crescimento", "Liderança e gente", "Inteligência e tecnologia"]
+      - { name: data, label: Data, widget: datetime, format: YYYY-MM-DD, time_format: false, picker_utc: true }
+      - { name: autor, label: Autor, widget: string, default: RS ATIVOS }
+      - { name: rascunho, label: "Rascunho (não publicar)", widget: boolean, default: false, required: false }
+      - { name: body, label: Texto, widget: markdown }
+  - name: site
+    label: Textos e contatos
+    files:
+      - name: contato
+        label: Contatos
+        file: src/data/contato.json
+        fields:
+          - name: whatsapp
+            label: "WhatsApp (só números, com 55 e DDD)"
+            widget: string
+            required: false
+          - name: email
+            label: "E-mail"
+            widget: string
+            required: false
+          - name: formEndpoint
+            label: "Endereço que recebe os leads"
+            widget: string
+            required: false
+          - name: cidade
+            label: "Cidade"
+            widget: string
+          - name: linkedin
+            label: "LinkedIn (endereço completo)"
+            widget: string
+            required: false
+      - name: home
+        label: Página inicial
+        file: src/data/home.json
+        fields:
+          - name: hero
+            label: "Banner principal"
+            widget: object
+            collapsed: true
+            fields:
+              - name: titulo
+                label: "Título"
+                widget: string
+              - name: texto
+                label: "Texto"
+                widget: text
+              - name: slogan
+                label: "Slogan"
+                widget: string
+          - name: sobre
+            label: "Apresentação"
+            widget: object
+            collapsed: true
+            fields:
+              - name: titulo
+                label: "Título"
+                widget: text
+              - name: paragrafos
+                label: "Parágrafos"
+                widget: list
+                collapsed: true
+                field: { name: item, label: Item, widget: text }
+              - name: pilares
+                label: "Pilares"
+                widget: list
+                collapsed: true
+                fields:
+                  - name: titulo
+                    label: "Título"
+                    widget: string
+                  - name: texto
+                    label: "Texto"
+                    widget: text
+          - name: solucoes
+            label: "Soluções"
+            widget: object
+            collapsed: true
+            fields:
+              - name: titulo
+                label: "Título"
+                widget: string
+              - name: grupos
+                label: "Grupos"
+                widget: list
+                collapsed: true
+                fields:
+                  - name: titulo
+                    label: "Título"
+                    widget: string
+                  - name: texto
+                    label: "Texto"
+                    widget: text
+                  - name: itens
+                    label: "Itens"
+                    widget: list
+                    collapsed: true
+                    fields:
+                      - name: situacao
+                        label: "Situação"
+                        widget: string
+                      - name: servico
+                        label: "Serviço"
+                        widget: string
+                      - name: texto
+                        label: "Texto"
+                        widget: text
+                      - name: entregas
+                        label: "Entregas"
+                        widget: list
+                        collapsed: true
+                        field: { name: item, label: Item, widget: text }
+          - name: manifesto
+            label: "Manifesto"
+            widget: object
+            collapsed: true
+            fields:
+              - name: titulo
+                label: "Título"
+                widget: string
+              - name: frases
+                label: "Frases"
+                widget: list
+                collapsed: true
+                field: { name: item, label: Item, widget: text }
+          - name: decisoes
+            label: "Quem decide o quê"
+            widget: object
+            collapsed: true
+            fields:
+              - name: titulo
+                label: "Título"
+                widget: string
+              - name: texto
+                label: "Texto"
+                widget: text
+              - name: itens
+                label: "Itens"
+                widget: list
+                collapsed: true
+                fields:
+                  - name: nome
+                    label: "Nome"
+                    widget: string
+                  - name: ia
+                    label: "A ferramenta"
+                    widget: list
+                    collapsed: true
+                    field: { name: item, label: Item, widget: text }
+                  - name: gente
+                    label: "As pessoas"
+                    widget: list
+                    collapsed: true
+                    field: { name: item, label: Item, widget: text }
+          - name: metodo
+            label: "Metodologia"
+            widget: object
+            collapsed: true
+            fields:
+              - name: titulo
+                label: "Título"
+                widget: string
+              - name: texto
+                label: "Texto"
+                widget: text
+              - name: etapas
+                label: "Etapas"
+                widget: list
+                collapsed: true
+                fields:
+                  - name: titulo
+                    label: "Título"
+                    widget: string
+                  - name: texto
+                    label: "Texto"
+                    widget: text
+                  - name: resultado
+                    label: "Resultado"
+                    widget: string
+          - name: fundador
+            label: "Fundador"
+            widget: object
+            collapsed: true
+            fields:
+              - name: nome
+                label: "Nome"
+                widget: string
+              - name: cargo
+                label: "Cargo"
+                widget: string
+              - name: citacao
+                label: "Citação"
+                widget: text
+              - name: paragrafos
+                label: "Parágrafos"
+                widget: list
+                collapsed: true
+                field: { name: item, label: Item, widget: text }
+              - name: trajetoria
+                label: "Trajetória"
+                widget: list
+                collapsed: true
+                fields:
+                  - name: periodo
+                    label: "Período"
+                    widget: string
+                  - name: empresa
+                    label: "Empresa"
+                    widget: string
+                  - name: papel
+                    label: "Papel"
+                    widget: string
+              - name: formacao
+                label: "Formação"
+                widget: text
+          - name: insights
+            label: "Insights"
+            widget: object
+            collapsed: true
+            fields:
+              - name: titulo
+                label: "Título"
+                widget: string
+              - name: texto
+                label: "Texto"
+                widget: text
+          - name: contato
+            label: "Contato"
+            widget: object
+            collapsed: true
+            fields:
+              - name: titulo
+                label: "Título"
+                widget: string
+              - name: texto
+                label: "Texto"
+                widget: text
