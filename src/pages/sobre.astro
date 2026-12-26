@@ -1,0 +1,54 @@
+---
+import { Picture } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Chamada from '../components/Chamada.astro';
+import Reserva from '../components/Reserva.astro';
+import retrato from '../assets/fotos/fundador.jpg';
+import sobre from '../data/sobre.json';
+import { contato } from '../lib/contato';
+import { previa } from '../lib/previa';
+const f = sobre.fundador;
+const equipe = sobre.equipe as { nome: string; cargo: string; texto: string }[];
+const pessoa = { '@type': 'Person', name: f.nome, jobTitle: 'Fundador da RS ATIVOS', worksFor: { '@id': new URL('/#empresa', Astro.site).href }, ...(contato.linkedin && { sameAs: [contato.linkedin] }) };
+---
+<Base titulo={sobre.seo.titulo} descricao={sobre.seo.descricao} dados={[pessoa]} trilha={[['Início', '/'], ['Sobre nós', '/sobre/']]}>
+  <section class="cabeca"><div class="dentro"><h1>{sobre.titulo}</h1><p class="lide">{sobre.texto}</p></div></section>
+
+  <section class="secao"><div class="dentro duas">
+    <h2>{sobre.historia.titulo}</h2>
+    <div class="texto">{sobre.historia.paragrafos.map((p) => <p>{p}</p>)}</div>
+  </div></section>
+
+  <section class="secao gelo"><div class="dentro">
+    <dl class="rumos"><div><dt>Missão</dt><dd>{sobre.missao}</dd></div><div><dt>Visão</dt><dd>{sobre.visao}</dd></div></dl>
+    <h2 class="menor">Valores</h2>
+    <ul class="valores">{sobre.valores.map((v) => <li><h3>{v.nome}</h3><p>{v.texto}</p></li>)}</ul>
+  </div></section>
+
+  <section class="manifesto" id="manifesto"><div class="dentro">
+    <h2>{sobre.manifesto.titulo}</h2>
+    <div>{sobre.manifesto.paragrafos.map((p) => <p>{p}</p>)}<p class="fecho">{sobre.manifesto.fecho.split(/(?<=\.) /).map((f) => <span>{f} </span>)}</p></div>
+  </div></section>
+
+  <section class="secao escuro"><div class="dentro fundador">
+    <Picture src={retrato} formats={['avif', 'webp']} widths={[420, 640, 940]} sizes="(max-width: 860px) 92vw, 440px" alt="Retrato de Santiago Póvoa, fundador da RS ATIVOS" />
+    <div>
+      <h2>{f.nome}</h2><p class="cargo">{f.cargo}</p>
+      <blockquote>{f.citacao}</blockquote>
+      {f.paragrafos.map((p) => <p>{p}</p>)}
+      <ul class="formacao">{f.formacao.map((x) => <li>{x}</li>)}</ul>
+      {contato.linkedin && <a class="elo" href={contato.linkedin} target="_blank" rel="noopener" data-evento="linkedin">Ver perfil no LinkedIn</a>}
+    </div>
+    <ol class="linha">{f.trajetoria.map((t) => <li><span>{t.periodo}</span><h3>{t.empresa}</h3><p>{t.papel}</p></li>)}</ol>
+    {(equipe.length > 0 || previa) && <div class="equipe"><h2>Equipe</h2><div class="depoimentos">
+      {equipe.map((p) => <div><h3>{p.nome}</h3><p class="cargo">{p.cargo}</p><p>{p.texto}</p></div>)}
+      {!equipe.length && [1, 2, 3].map(() => <Reserva titulo="Integrante da equipe"><p>Foto, nome, função e duas linhas de experiência.</p></Reserva>)}
+    </div></div>}
+  </div></section>
+
+  <section class="secao"><div class="dentro duas">
+    <h2>O que nos diferencia</h2>
+    <dl class="pares">{sobre.diferenciais.map((d) => <div><dt>{d.nome}</dt><dd>{d.texto}</dd></div>)}</dl>
+  </div></section>
+  <Chamada />
+</Base>

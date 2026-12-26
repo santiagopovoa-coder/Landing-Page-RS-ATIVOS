@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import Formulario from '../components/Formulario.astro';
+import { contato, linkWhatsApp, telefoneFormatado } from '../lib/contato';
+const zap = linkWhatsApp('Olá! Vim pelo site da RS ATIVOS e gostaria de conversar sobre a minha empresa.');
+---
+<Base titulo="Contato | RS ATIVOS" descricao="Conte o que está acontecendo na sua empresa e sugira um horário para conversar com a RS ATIVOS." trilha={[['Início', '/'], ['Contato', '/contato/']]}>
+  <section class="contato"><div class="dentro">
+    <div class="contato-lado">
+      <h1>Vamos conversar sobre a sua empresa.</h1>
+      <p class="lide">A primeira conversa serve para entender o momento do negócio e avaliar se podemos ajudar.</p>
+      <address>
+        {zap && <a href={zap} target="_blank" rel="noopener" data-evento="whatsapp"><span>WhatsApp</span>{telefoneFormatado}</a>}
+        {contato.email && <a href={`mailto:${contato.email}`}><span>E-mail</span>{contato.email}</a>}
+        {contato.linkedin && <a href={contato.linkedin} target="_blank" rel="noopener" data-evento="linkedin"><span>LinkedIn</span>Santiago Póvoa</a>}
+        <p><span>Onde estamos</span>{contato.cidade}</p>
+      </address>
+    </div>
+    <Formulario />
+  </div></section>
+</Base>

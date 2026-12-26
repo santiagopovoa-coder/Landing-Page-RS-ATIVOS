@@ -1,0 +1,126 @@
+{
+  "seo": {
+    "titulo": "Serviços | RS ATIVOS",
+    "descricao": "Estratégia empresarial, estruturação comercial, expansão de negócios e geração de valor para pequenas e médias empresas."
+  },
+  "titulo": "Do problema em cima da mesa ao resultado no fim do mês.",
+  "texto": "Quatro serviços que funcionam separados e ficam mais fortes juntos. Em todos, a mentoria de quem decide faz parte do trabalho.",
+  "itens": [
+    {
+      "slug": "estrategia-empresarial",
+      "nome": "Estratégia empresarial",
+      "situacao": "A empresa cresceu e a direção ficou menos clara.",
+      "resumo": "Direção, prioridades e uma rotina de gestão que faz o plano sair do papel.",
+      "titulo": "Escolher bem o que vem primeiro.",
+      "seo": "Planejamento estratégico, prioridades, indicadores e governança para pequenas e médias empresas que precisam ajustar o caminho.",
+      "descricao": [
+        "Muita empresa tem boas ideias demais e prioridade de menos. Todo mundo trabalha, o caixa oscila e as decisões voltam sempre para a mesma pessoa.",
+        "Ajudamos os sócios a ler o cenário, escolher onde competir e transformar essa escolha em metas, responsáveis e reuniões que funcionam."
+      ],
+      "fazemos": [
+        "Diagnóstico da gestão, da operação e do mercado",
+        "Definição de direção, prioridades e metas",
+        "Indicadores e rituais de acompanhamento",
+        "Papéis, responsabilidades e governança entre sócios",
+        "Mentoria para donos, sócios e líderes"
+      ],
+      "beneficios": [
+        { "nome": "Clareza", "texto": "A equipe entende para onde a empresa vai e o que ficou de fora." },
+        { "nome": "Menos dependência do dono", "texto": "As decisões do dia a dia passam a ter regra e responsável." },
+        { "nome": "Reuniões que decidem", "texto": "Pauta curta, número na mesa e próximo passo combinado." }
+      ],
+      "resultados": [
+        { "muda": "As prioridades avançam no prazo", "mede": "Percentual de metas do trimestre cumpridas" },
+        { "muda": "O dono sai da rotina operacional", "mede": "Decisões que ainda sobem para a direção" },
+        { "muda": "O resultado fica previsível", "mede": "Diferença entre o previsto e o realizado" }
+      ]
+    },
+    {
+      "slug": "estruturacao-comercial",
+      "nome": "Estruturação comercial",
+      "situacao": "O time vende, mas sem método e sem previsão.",
+      "resumo": "Metas, rotas, funil e liderança para vender com método e margem.",
+      "titulo": "Vender com método, e com margem.",
+      "seo": "Estruturação da área de vendas com metas, funil, CRM, rotas, remuneração e treinamento de líderes comerciais.",
+      "descricao": [
+        "Quando a venda depende do talento de poucos, o mês é sempre uma surpresa. Falta saber de onde vem o pedido, quanto ele deixa e o que fazer quando não vem.",
+        "Organizamos a área comercial da carteira de clientes à reunião de resultado, e preparamos os líderes que vão sustentar a rotina."
+      ],
+      "fazemos": [
+        "Leitura de carteira, preço, margem e canais",
+        "Metas e indicadores por equipe e por vendedor",
+        "Funil de vendas, CRM e rotina de campo",
+        "Modelo de remuneração e campanhas",
+        "Contratação, treinamento e acompanhamento da equipe"
+      ],
+      "beneficios": [
+        { "nome": "Previsibilidade", "texto": "Você sabe no meio do mês como ele deve terminar." },
+        { "nome": "Venda com qualidade", "texto": "Desconto, prazo e mix deixam de ser decididos no improviso." },
+        { "nome": "Líderes que formam gente", "texto": "O gerente deixa de ser o melhor vendedor e passa a desenvolver os outros." }
+      ],
+      "resultados": [
+        { "muda": "Mais propostas viram venda", "mede": "Conversão em cada etapa do funil" },
+        { "muda": "A margem deixa de escapar", "mede": "Margem por produto, cliente e vendedor" },
+        { "muda": "A equipe toda contribui", "mede": "Percentual de vendedores que atingem a meta" }
+      ]
+    },
+    {
+      "slug": "expansao-de-negocios",
+      "nome": "Expansão de negócios",
+      "situacao": "Há demanda, mas falta estrutura para crescer.",
+      "resumo": "Novos mercados, canais e unidades, com a operação pronta antes de acelerar.",
+      "titulo": "Crescer sem perder o controle.",
+      "seo": "Planejamento de expansão, pesquisa de potencial de mercado, novos canais e unidades, formação de equipe e implantação.",
+      "descricao": [
+        "Crescer amplia o que já existe, inclusive os problemas. Uma unidade nova com o processo antigo costuma dobrar o custo antes de dobrar a receita.",
+        "Avaliamos o potencial de cada caminho, calculamos o que ele exige de caixa e de gente e acompanhamos a implantação até a operação andar sozinha."
+      ],
+      "fazemos": [
+        "Pesquisa de potencial de mercado e concorrência",
+        "Escolha de regiões, canais e formatos",
+        "Plano de investimento e necessidade de caixa",
+        "Contratação e formação da equipe da nova operação",
+        "Implantação acompanhada em campo"
+      ],
+      "beneficios": [
+        { "nome": "Risco conhecido", "texto": "Você decide sabendo quanto custa acertar e quanto custa errar." },
+        { "nome": "Operação replicável", "texto": "O que funciona na matriz vira processo antes de viajar." },
+        { "nome": "Gente pronta na largada", "texto": "A equipe nova começa treinada e com liderança definida." }
+      ],
+      "resultados": [
+        { "muda": "A nova operação se paga no prazo", "mede": "Meses até o ponto de equilíbrio" },
+        { "muda": "O crescimento não consome o caixa", "mede": "Capital investido e retorno por unidade" },
+        { "muda": "A qualidade se mantém", "mede": "Indicadores da nova unidade comparados aos da matriz" }
+      ]
+    },
+    {
+      "slug": "geracao-de-valor",
+      "nome": "Geração de valor",
+      "situacao": "O faturamento sobe e o lucro não acompanha.",
+      "resumo": "Margem, caixa e organização para a empresa valer mais, para operar ou para negociar.",
+      "titulo": "Fazer a empresa valer o que ela trabalha.",
+      "seo": "Revisão de margem, caixa e processos, recuperação de resultado e preparação de empresas para receber sócios, investir ou vender.",
+      "descricao": [
+        "Uma empresa vale pelo lucro que gera, pela segurança desse lucro e por quanto ela depende de quem a fundou. As três coisas podem ser construídas.",
+        "Revisamos margem, custos e processos, organizamos as informações e preparamos a empresa para a próxima etapa: crescer com recursos próprios, receber um sócio ou negociar uma venda."
+      ],
+      "fazemos": [
+        "Revisão de preço, margem e custos",
+        "Recuperação de resultado e gestão de caixa",
+        "Organização gerencial e contábil das informações",
+        "Preparação para fusões, aquisições e captação",
+        "Planejamento de sucessão"
+      ],
+      "beneficios": [
+        { "nome": "Lucro que aparece no caixa", "texto": "A venda deixa de esconder o que está sendo perdido." },
+        { "nome": "Números que se sustentam", "texto": "Informação organizada resiste à pergunta de um sócio ou investidor." },
+        { "nome": "Liberdade de escolha", "texto": "Preparada, a empresa pode crescer, associar-se ou ser vendida em boas condições." }
+      ],
+      "resultados": [
+        { "muda": "Sobra mais de cada venda", "mede": "Margem de contribuição e margem líquida" },
+        { "muda": "O caixa respira", "mede": "Geração de caixa e ciclo financeiro" },
+        { "muda": "A empresa chega pronta à negociação", "mede": "Pendências contábeis, fiscais e gerenciais resolvidas" }
+      ]
+    }
+  ]
+}

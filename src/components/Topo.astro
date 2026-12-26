@@ -1,0 +1,15 @@
+---
+const links = [['Início', '/'], ['Sobre nós', '/sobre/'], ['Serviços', '/servicos/'], ['Resultados', '/resultados/'], ['Insights', '/insights/']];
+const aqui = Astro.url.pathname;
+const atual = (href: string) => (href === '/' ? aqui === '/' : aqui.startsWith(href));
+---
+<header class="topo">
+  <div class="dentro">
+    <a class="marca" href="/" aria-label="RS ATIVOS, página inicial"><img src="/logo-rs-ativos.svg" alt="" width="1025" height="1098" /></a>
+    <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav class="menu" id="menu" aria-label="Principal">
+      {links.map(([nome, href]) => <a href={href} aria-current={atual(href) ? 'page' : undefined}>{nome}</a>)}
+      <a class="botao" href="/contato/" aria-current={atual('/contato/') ? 'page' : undefined}>Agendar conversa</a>
+    </nav>
+  </div>
+</header>

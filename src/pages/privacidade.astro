@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import { contato, telefoneFormatado } from '../lib/contato';
+const canal = contato.email || (contato.whatsapp ? `WhatsApp ${telefoneFormatado}` : 'formulário de contato deste site');
+---
+<Base titulo="Política de privacidade | RS ATIVOS" descricao="Como a RS ATIVOS usa os dados enviados pelo formulário de contato.">
+  <section class="cabeca"><div class="dentro"><h1>Política de privacidade</h1><p class="lide">Como usamos os dados que você nos envia, de acordo com a Lei Geral de Proteção de Dados (Lei 13.709/2018).</p></div></section>
+  <div class="secao"><div class="dentro prosa">
+    <h2>Quais dados recebemos</h2><p>Nome, empresa, cargo, WhatsApp, e-mail (se você informar), o assunto escolhido e o que decidir escrever na mensagem. Só recebemos o que você preenche no formulário ou envia pelo WhatsApp.</p>
+    <h2>Para que usamos</h2><p>Para responder ao seu contato, combinar a conversa e entender o momento da sua empresa. Não vendemos esses dados.</p>
+    <h2>Simulador</h2><p>Os números digitados no simulador de lucro ficam no seu navegador. Eles não são enviados nem guardados.</p>
+    <h2>Com quem compartilhamos</h2><p>Os dados passam pelos serviços que usamos para receber mensagens, como a hospedagem do site, o provedor de e-mail e o WhatsApp.</p>
+    <h2>Por quanto tempo guardamos</h2><p>Enquanto houver conversa ou relação comercial em andamento, ou pelo prazo que a lei exigir.</p>
+    <h2>Seus direitos</h2><p>Você pode pedir acesso, correção ou exclusão dos seus dados e retirar a autorização quando quiser. Fale conosco pelo canal: {canal}.</p>
+    <h2>Cookies</h2>
+    {contato.ga4 ? <p>Com a sua autorização, usamos o Google Analytics para medir visitas e melhorar o site. Se você recusar, ele não é carregado. Sua escolha pode ser revista no rodapé.</p> : <p>Este site não usa cookies de publicidade nem de medição.</p>}
+  </div></div>
+</Base>

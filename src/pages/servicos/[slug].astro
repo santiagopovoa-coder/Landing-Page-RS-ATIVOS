@@ -1,0 +1,37 @@
+---
+import Base from '../../layouts/Base.astro';
+import Traco from '../../components/Traco.astro';
+import Metodo from '../../components/Metodo.astro';
+import Chamada from '../../components/Chamada.astro';
+import servicos from '../../data/servicos.json';
+export function getStaticPaths() {
+  return servicos.itens.map((s, i) => ({ params: { slug: s.slug }, props: { s, proximo: servicos.itens[(i + 1) % servicos.itens.length] } }));
+}
+type Servico = (typeof servicos.itens)[number];
+interface Props { s: Servico; proximo: Servico }
+const { s, proximo } = Astro.props;
+const dados = { '@type': 'Service', name: s.nome, description: s.seo, areaServed: 'BR', provider: { '@id': new URL('/#empresa', Astro.site).href } };
+---
+<Base titulo={`${s.nome} | RS ATIVOS`} descricao={s.seo} dados={[dados]} trilha={[['Início', '/'], ['Serviços', '/servicos/'], [s.nome, `/servicos/${s.slug}/`]]}>
+  <section class="cabeca com-traco"><div class="dentro">
+    <div><p class="volta"><a href="/servicos/">Serviços</a> / {s.nome}</p><h1>{s.titulo}</h1><p class="lide">{s.situacao}</p>
+      <p class="acoes"><a class="botao" href={`/contato/#${s.slug}`}>Conversar sobre isso</a></p></div>
+    <Traco tipo={s.slug} classe="grande" />
+  </div></section>
+  <section class="secao"><div class="dentro duas">
+    <div class="texto grande">{s.descricao.map((p) => <p>{p}</p>)}</div>
+    <div><h2 class="menor">O que fazemos</h2><ul class="regua">{s.fazemos.map((f) => <li>{f}</li>)}</ul></div>
+  </div></section>
+  <section class="secao gelo"><div class="dentro duas">
+    <h2>O que a empresa ganha</h2>
+    <dl class="pares">{s.beneficios.map((b) => <div><dt>{b.nome}</dt><dd>{b.texto}</dd></div>)}</dl>
+  </div></section>
+  <section class="secao"><div class="dentro">
+    <div class="abre"><h2>Resultados esperados</h2><p>As metas são combinadas depois do diagnóstico, com base no ponto de partida da sua empresa.</p></div>
+    <table class="esperados"><thead><tr><th scope="col">O que muda</th><th scope="col">Como acompanhamos</th></tr></thead>
+      <tbody>{s.resultados.map((r) => <tr><th scope="row">{r.muda}</th><td>{r.mede}</td></tr>)}</tbody></table>
+  </div></section>
+  <Metodo />
+  <nav class="proximo" aria-label="Próximo serviço"><div class="dentro"><a href={`/servicos/${proximo.slug}/`}><span>Próximo serviço</span>{proximo.nome}</a></div></nav>
+  <Chamada assunto={s.slug} />
+</Base>

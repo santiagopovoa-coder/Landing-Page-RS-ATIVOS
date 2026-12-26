@@ -1,0 +1,14 @@
+---
+import home from '../data/home.json';
+const { titulo, etapas } = home.metodo;
+---
+<section class="secao gelo"><div class="dentro">
+  <h2>{titulo}</h2>
+  <div class="metodo">
+    <svg viewBox="0 0 1200 170" preserveAspectRatio="none" fill="none" aria-hidden="true">
+      <path class="desvio" d="M0 40C260 44 420 90 620 122S1010 168 1200 166" />
+      <path class="rumo" d="M0 40C120 42 210 62 300 84S500 128 600 116S800 66 900 44S1090 10 1200 6" />
+    </svg>
+    <ol>{etapas.map((e) => <li><h3>{e.nome}</h3><p>{e.texto}</p><p class="saida">{e.saida}</p></li>)}</ol>
+  </div>
+</div></section>

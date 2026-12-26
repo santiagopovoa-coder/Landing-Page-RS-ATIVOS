@@ -1,0 +1,12 @@
+---
+import home from '../data/home.json';
+import { linkWhatsApp } from '../lib/contato';
+interface Props { titulo?: string; texto?: string; assunto?: string }
+const { titulo = home.chamada.titulo, texto = home.chamada.texto, assunto = '' } = Astro.props;
+const zap = linkWhatsApp('Olá! Vim pelo site da RS ATIVOS e gostaria de conversar sobre a minha empresa.');
+---
+<section class="chamada"><div class="dentro">
+  <h2>{titulo}</h2>
+  <div><p>{texto}</p>
+    <p class="acoes"><a class="botao claro" href={`/contato/${assunto && `#${assunto}`}`}>Agendar conversa</a>{zap && <a class="elo" href={zap} target="_blank" rel="noopener" data-evento="whatsapp">Falar pelo WhatsApp</a>}</p></div>
+</div></section>

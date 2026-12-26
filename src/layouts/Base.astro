@@ -1,0 +1,53 @@
+---
+import '@fontsource-variable/newsreader/opsz.css';
+import '@fontsource-variable/hanken-grotesk/wght.css';
+import '../styles/global.css';
+import fonteTitulo from '@fontsource-variable/newsreader/files/newsreader-latin-opsz-normal.woff2?url';
+import Topo from '../components/Topo.astro';
+import Rodape from '../components/Rodape.astro';
+import { contato } from '../lib/contato';
+
+interface Props { titulo: string; descricao: string; tipo?: 'website' | 'article'; dados?: object[]; indexar?: boolean; trilha?: [string, string][] }
+const { titulo, descricao, tipo = 'website', dados = [], indexar = true, trilha = [] } = Astro.props;
+const url = new URL(Astro.url.pathname, Astro.site);
+const absoluta = (c: string) => new URL(c, Astro.site).href;
+const empresa = {
+  '@type': 'ProfessionalService', '@id': absoluta('/#empresa'), name: 'RS ATIVOS', url: absoluta('/'), logo: absoluta('/favicon.svg'), image: absoluta('/og.png'),
+  slogan: 'Inteligência que transforma negócios.', email: contato.email, telephone: contato.whatsapp && `+${contato.whatsapp}`, areaServed: 'BR',
+  address: { '@type': 'PostalAddress', addressLocality: 'Goiânia', addressRegion: 'GO', addressCountry: 'BR' },
+};
+const migalhas = trilha.length ? [{ '@type': 'BreadcrumbList', itemListElement: trilha.map(([name, c], i) => ({ '@type': 'ListItem', position: i + 1, name, item: absoluta(c) })) }] : [];
+const grafo = { '@context': 'https://schema.org', '@graph': [empresa, ...migalhas, ...dados] };
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    <meta name="description" content={descricao} />
+    <link rel="canonical" href={url} />
+    {!indexar && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#06090F" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title="RS Insights" href="/rss.xml" />
+    <link rel="preload" href={fonteTitulo} as="font" type="font/woff2" crossorigin />
+    <meta property="og:type" content={tipo} />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="RS ATIVOS" />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descricao} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={absoluta('/og.png')} />
+    <meta property="og:image:alt" content="RS ATIVOS. Valor se constrói decisão a decisão." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(grafo).replace(/</g, '\\u003c')} />
+  </head>
+  <body>
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+    <Topo />
+    <main id="conteudo" tabindex="-1"><slot /></main>
+    <Rodape />
+    <script>import '../scripts/site';</script>
+  </body>
+</html>

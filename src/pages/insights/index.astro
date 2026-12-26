@@ -1,0 +1,20 @@
+---
+import Base from '../../layouts/Base.astro';
+import ListaArtigos from '../../components/ListaArtigos.astro';
+import Chamada from '../../components/Chamada.astro';
+import { artigosPublicados } from '../../lib/insights';
+import { CATEGORIAS } from '../../lib/categorias';
+const artigos = await artigosPublicados();
+const usadas = CATEGORIAS.filter((c) => artigos.some((a) => a.data.categoria === c));
+---
+<Base titulo="Insights | RS ATIVOS" descricao="Artigos curtos sobre estratégia, mercado, gestão, pessoas e tecnologia para empresários e executivos." trilha={[['Início', '/'], ['Insights', '/insights/']]}>
+  <section class="cabeca"><div class="dentro"><h1>Ideias para quem tem uma empresa para tocar.</h1><p class="lide">Estratégia, mercado e gestão, em leituras de poucos minutos.</p></div></section>
+  <section class="secao"><div class="dentro">
+    <div class="opcoes" id="filtro" role="group" aria-label="Filtrar por tema">
+      <button type="button" aria-pressed="true" data-filtro="">Todos</button>
+      {usadas.map((c) => <button type="button" aria-pressed="false" data-filtro={c}>{c}</button>)}
+    </div>
+    <ListaArtigos artigos={artigos} nivel="h2" />
+  </div></section>
+  <Chamada />
+</Base>
